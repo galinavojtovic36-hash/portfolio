@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luna — Hollywood Editing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Inter',sans-serif;
+background:#020202;
+color:white;
+overflow-x:hidden;
+}
+
+/* ultra cinematic animated bg */
+body:before{
+content:"";
+position:fixed;
+width:200%;height:200%;
+background:
+radial-gradient(circle at 10% 20%, rgba(0,255,255,.12), transparent 40%),
+radial-gradient(circle at 90% 80%, rgba(255,0,170,.12), transparent 40%),
+radial-gradient(circle at 40% 60%, rgba(0,120,255,.15), transparent 40%);
+animation:bgmove 18s linear infinite;
+z-index:-2;
+}
+@keyframes bgmove{0%{transform:translate(0,0)}50%{transform:translate(-10%,-10%)}100%{transform:translate(0,0)}}
+
+/* grain */
+body:after{
+content:"";
+position:fixed;
+width:100%;height:100%;
+background:url('https://grainy-gradients.vercel.app/noise.svg');
+opacity:.08;
+pointer-events:none;
+z-index:-1;
+}
+
+header{
+padding:90px 20px 40px;
+text-align:center;
+animation:fade 1.4s ease;
+}
+@keyframes fade{from{opacity:0;transform:translateY(60px)}to{opacity:1}}
+
+h1{
+font-size:64px;
+font-weight:900;
+letter-spacing:-2px;
+background:linear-gradient(90deg,#fff,#00f0ff,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 6s linear infinite;
+background-size:200% auto;
+}
+@keyframes shine{to{background-position:200% center}}
+
+.subtitle{
+margin-top:12px;
+opacity:.65;
+font-size:18px;
+letter-spacing:2px;
+}
+
+/* socials */
+.socials{
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+.socials a{
+padding:14px 26px;
+border-radius:22px;
+text-decoration:none;
+color:white;
+font-weight:600;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.18);
+transition:.35s;
+}
+.socials a:hover{
+transform:scale(1.15);
+box-shadow:0 0 40px rgba(0,255,255,.35);
+background:rgba(255,255,255,0.15);
+}
+
+/* fast switch */
+.switch{
+display:flex;
+justify-content:center;
+gap:16px;
+margin:60px 0 20px;
+}
+.switch button{
+padding:16px 38px;
+border:none;
+border-radius:28px;
+font-size:16px;
+font-weight:700;
+letter-spacing:.5px;
+background:rgba(255,255,255,0.07);
+color:white;
+backdrop-filter:blur(20px);
+cursor:pointer;
+transition:.4s;
+border:1px solid rgba(255,255,255,0.18);
+}
+.switch button:hover{
+transform:scale(1.18);
+box-shadow:0 0 50px rgba(0,255,255,.45);
+}
+
+/* grid with 1 or 2 rows */
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:50px;
+padding:50px;
+max-width:1700px;
+margin:auto;
+}
+@media(max-width:1200px){
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border-radius:32px;
+overflow:hidden;
+backdrop-filter:blur(30px);
+border:1px solid rgba(255,255,255,0.18);
+transition:.6s;
+position:relative;
+}
+.card:hover{
+transform:scale(1.1) translateY(-10px);
+box-shadow:0 40px 120px rgba(0,255,255,.25);
+}
+.card iframe{
+width:100%;
+height:520px;
+border:none;
+}
+.caption{
+padding:18px;
+font-size:15px;
+letter-spacing:1px;
+opacity:.85;
+text-align:center;
+}
+footer{
+margin-top:120px;
+padding:60px 20px 80px;
+text-align:center;
+}
+.cursor{
+width:420px;height:420px;
+position:fixed;
+pointer-events:none;
+border-radius:50%;
+background:radial-gradient(circle,rgba(0,255,255,.18),transparent 60%);
+filter:blur(70px);
+z-index:-1;
+}
+#intro{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+animation:introFade 1.2s ease 2.2s forwards;
+}
+@keyframes introFade{to{opacity:0;visibility:hidden}}
+.introText{
+font-size:34px;
+letter-spacing:6px;
+font-weight:800;
+animation:cinema 2s ease forwards;
+}
+@keyframes cinema{0%{opacity:0;letter-spacing:20px}100%{opacity:1;letter-spacing:6px}}
+</style>
+</head>
+<body>
+
+<div id="intro"><div class="introText">LUNA EDITING</div></div>
+<div class="cursor" id="cursor"></div>
+<header>
+<h1>Luna Editing</h1>
+<div class="subtitle">100К+ ПРОСМОТРОВ</div>
+</header>
+<div class="switch">
+<button onclick="showVertical()">Вертикальные</button>
+<button onclick="showHorizontal()">Горизонтальные</button>
+</div>
+<div class="grid" id="grid"></div>
+<footer>
+<div class="socials">
+<a href="https://t.me/LunaAEP" target="_blank">Telegram</a>
+<a href="https://www.instagram.com/luna.aep77/" target="_blank">Instagram</a>
+<a href="https://www.youtube.com/@Luna_AEP" target="_blank">YouTube</a>
+<a href="https://www.tiktok.com/@luna_aep0" target="_blank">TikTok</a>
+</div>
+</footer>
+
+<script>
+const verticalVideos=["https://www.youtube.com/embed/VIDEO1","https://www.youtube.com/embed/VIDEO2","https://www.youtube.com/embed/VIDEO3","https://www.youtube.com/embed/VIDEO4"];
+const horizontalVideos=["https://www.youtube.com/embed/VIDEO5","https://www.youtube.com/embed/VIDEO6","https://www.youtube.com/embed/VIDEO7","https://www.youtube.com/embed/VIDEO8"];
+const grid=document.getElementById('grid');
+function render(videos){
+grid.innerHTML="";
+videos.forEach(src=>{
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML=`<iframe src="${src}" allowfullscreen></iframe><div class='caption'>editing portfolio</div>`;
+grid.appendChild(card);
+});
+}
+function showVertical(){render(verticalVideos)}
+function showHorizontal(){render(horizontalVideos)}
+showVertical();
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+cursor.style.left=e.clientX-210+'px';
+cursor.style.top=e.clientY-210+'px';
+});
+</script>
+</body>
+</html>
